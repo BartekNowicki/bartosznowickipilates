@@ -3,6 +3,10 @@ import { useEffect, useRef } from "react";
 import { ButtonLink, Container, DividerLabel, ImageFrame } from "./_ui";
 import heroImg from "../assets/hero.jpg";
 
+// Link do Messengera Twojej strony na Facebooku.
+// Jeżeli Twoja strona ma inny identyfikator, zmień adres.
+const MESSENGER_URL = "https://m.me/bartosznowickipilates";
+
 function BooksyBookingButton() {
     const widgetRef = useRef<HTMLDivElement>(null);
 
@@ -26,14 +30,17 @@ function BooksyBookingButton() {
     return (
         <>
             <style>{`
-        .booksy-booking-widget {
-          width: 130px;
-          min-width: 130px;
+        .hero-booksy-widget {
+          width: 170px;
+          min-width: 170px;
+          min-height: 66px;
+          flex-shrink: 0;
         }
 
-        .booksy-booking-widget .booksy-widget-button {
+        .hero-booksy-widget .booksy-widget-button {
           position: relative !important;
-          width: 130px !important;
+          display: block !important;
+          width: 170px !important;
           height: 48px !important;
           margin: 0 !important;
           padding: 0 !important;
@@ -45,46 +52,91 @@ function BooksyBookingButton() {
           transition: background-color 0.2s ease !important;
         }
 
-        .booksy-booking-widget .booksy-widget-button:hover {
+        .hero-booksy-widget .booksy-widget-button:hover {
           background: #c05268 !important;
           background-image: none !important;
         }
 
-        .booksy-booking-widget .booksy-widget-button::after {
-          content: "BOOKSY";
+        .hero-booksy-widget .booksy-widget-button::after {
+          content: "Rezerwuj online";
           position: absolute;
           inset: 0;
           display: flex;
           align-items: center;
           justify-content: center;
           color: #ffffff;
-          font-family: inherit;
+          font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
           font-size: 14px;
           font-weight: 700;
-          letter-spacing: 0.02em;
           line-height: 1.2;
           pointer-events: none;
         }
 
-        .booksy-booking-widget .booksy-widget-button:focus-visible {
+        .hero-booksy-widget .booksy-widget-button:focus-visible {
           outline: 2px solid #72cfa3 !important;
           outline-offset: 3px;
+        }
+
+        .hero-actions > a,
+        .hero-actions > .hero-first-session > a {
+          box-sizing: border-box;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          height: 48px;
+          min-height: 48px;
+          text-align: center;
+          white-space: nowrap;
+        }
+
+        .hero-messenger-button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          height: 48px;
+          min-height: 48px;
+          padding: 0 18px;
+          border-radius: 12px;
+          border: 1px solid rgba(255, 255, 255, 0.15);
+          background: #a83c50;
+          color: #ffffff;
+          font-size: 14px;
+          font-weight: 700;
+          line-height: 1.2;
+          white-space: nowrap;
+          text-decoration: none;
+          transition: background-color 0.2s ease;
+        }
+
+        .hero-messenger-button:hover {
+          background: #c05268;
+        }
+
+        .hero-messenger-button:focus-visible {
+          outline: 2px solid #72cfa3;
+          outline-offset: 3px;
+        }
+
+        @media (max-width: 480px) {
+          .hero-actions {
+            row-gap: 14px !important;
+          }
         }
       `}</style>
 
             <div
                 ref={widgetRef}
-                className="booksy-booking-widget"
+                className="hero-booksy-widget"
                 aria-label="Rezerwacja sesji przez Booksy"
                 style={{
                     position: "relative",
                     display: "inline-flex",
                     alignItems: "flex-start",
-                    width: 130,
-                    minWidth: 130,
+                    width: 170,
+                    minWidth: 170,
                     minHeight: 66,
                     flexShrink: 0,
-                    marginRight: 12,
                 }}
             />
         </>
@@ -172,6 +224,7 @@ export default function Hero() {
                         </p>
 
                         <div
+                            className="hero-actions"
                             style={{
                                 display: "flex",
                                 flexWrap: "wrap",
@@ -181,15 +234,36 @@ export default function Hero() {
                                 marginTop: 28,
                             }}
                         >
-                            <ButtonLink href="#contact" variant="primary">
-                                Umów pierwszą sesję
-                            </ButtonLink>
+                            <a
+                                href={MESSENGER_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hero-messenger-button"
+                            >
+                                <svg
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M12 3C7.03 3 3 6.73 3 11.33c0 2.62 1.3 4.96 3.34 6.48V21l3.05-1.68c.83.23 1.7.35 2.61.35 4.97 0 9-3.73 9-8.34C21 6.73 16.97 3 12 3Z" />
+                                    <path d="m6.8 13.5 4.1-4.4 2.4 2.2 3.9-2.2-4.1 4.4-2.4-2.2-3.9 2.2Z" />
+                                </svg>
+                                Umów przez Messenger
+                            </a>
 
                             <BooksyBookingButton />
 
-                            <ButtonLink href="#first-session" variant="accent">
-                                Jak wygląda pierwsza sesja?
-                            </ButtonLink>
+                            <div className="hero-first-session">
+                                <ButtonLink href="#first-session" variant="accent">
+                                    Jak wygląda pierwsza sesja?
+                                </ButtonLink>
+                            </div>
                         </div>
 
                         <div
